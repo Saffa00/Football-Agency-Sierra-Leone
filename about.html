@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    
+    <style>
+/* ========================================================================= */
+/* 0. VARIABLES & COLOR PALETTE */
+/* ========================================================================= */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #2c3e50;
+    --link-color: #e0f0ff;
+    --background-card-color: rgba(255, 255, 255, 0.9);
+    --footer-color: #343a40;
+}
+
+/* ========================================================================= */
+/* 1. BASE STYLES & GLOBAL RESETS */
+/* ========================================================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--secondary-color);
+    background-color: var(--secondary-color);
+    background-image: url('image.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Ensure all images scale */
+img, .hero-image, .player-image {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Headings */
+h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #f7f7f7;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+h2 {
+    font-size: 1.8em;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+main h2, main h3, main p {
+    color: var(--secondary-color); 
+}
+
+/* ========================================================================= */
+/* 2. LAYOUT & CONTAINERS */
+/* ========================================================================= */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.news-cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.team-members-container {
+    display: flex; 
+    gap: 20px; 
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+
+/* ========================================================================= */
+/* 3. HEADER & NAV */
+/* ========================================================================= */
+header {
+    background-color: rgba(0, 0, 0, 0);
+    box-shadow: none;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+}
+
+nav .logo {
+    font-size: 1.1em;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    font-size: 1em;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--link-color);
+    margin-left: 30px;
+    padding: 5px 0;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ========================================================================= */
+/* 4. HERO SECTION */
+/* ========================================================================= */
+.hero-banner {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.hero-banner h1 {
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.7);
+}
+
+.banner-figure {
+    margin: 0 auto;
+    max-width: 900px;
+    height: 300px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    box-shadow: 0 0 20px var(--primary-color);
+    transition: 0.5s ease;
+}
+
+.banner-figure:hover {
+    box-shadow: 0 0 35px var(--primary-color);
+    transform: scale(1.02);
+}
+
+/* ========================================================================= */
+/* 5. NEWS CARDS & STORY ITEMS */
+/* ========================================================================= */
+.news-card {
+    background-color: var(--background-card-color);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.4s ease;
+    cursor: pointer;
+    height: 100%; /* Make cards the same height */
+}
+
+.news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.news-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 30px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+    object-fit: cover;
+}
+
+/* ========================================================================= */
+/* 6. VISION & MISSION / ACHIEVEMENTS */
+/* ========================================================================= */
+
+.vision-mission-container {
+    display: flex; 
+    gap: 40px; 
+    margin-top: 40px;
+    /* This section contains the image figure and the vision/mission text box */
+}
+
+.vision-mission-text-box {
+    flex: 1; 
+    padding: 20px; 
+    background-color: var(--background-card-color); 
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.vision-mission-inner {
+    display: flex;
+}
+
+.vision-mission-item {
+    flex: 1; 
+    padding: 0 15px;
+}
+
+.vision-mission-item:first-child {
+    border-right: 1px solid #ddd;
+}
+
+.achievement-box {
+    flex: 1; 
+    padding: 20px; 
+    background-color: var(--background-card-color); 
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    margin-left: 40px; /* Aligns with the other boxes gap */
+}
+
+
+/* ========================================================================= */
+/* 9. FOOTER */
+/* ========================================================================= */
+footer {
+    padding: 20px;
+    background-color: var(--footer-color);
+    color: #adb5bd;
+    text-align: center;
+}
+
+/* ========================================================================= */
+/* 10. MOBILE RESPONSIVENESS */
+/* ========================================================================= */
+
+/* Tablets (992px) */
+@media (max-width: 992px) {
+    .news-cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vision-mission-container,
+    .team-achievements .vision-mission-container { /* Target the outer flex container */
+        flex-direction: column;
+        gap: 20px; /* Reduce gap on mobile */
+    }
+
+    .team-achievements .achievement-box {
+        margin-left: 0; /* Remove side margin when stacked */
+    }
+
+    .vision-mission-inner {
+        flex-direction: column; /* Stack V&M inner items */
+    }
+    
+    .vision-mission-item {
+        padding: 10px 0;
+    }
+    
+    .vision-mission-item:first-child {
+        border-right: none;
+        border-bottom: 1px solid #ddd; /* Add a bottom divider when stacked */
+    }
+    
+    .team-members-container {
+        justify-content: center;
+    }
+}
+
+/* Phones (768px) */
+@media (max-width: 768px) {
+
+    h1 { font-size: 1.6em; }
+    h2 { font-size: 1.3em; }
+
+    nav {
+        flex-direction: column;
+        padding: 10px;
+        border-radius: 0;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li a {
+        margin: 5px 10px;
+        font-size: 0.9em;
+    }
+
+    .banner-figure {
+        height: 200px;
+    }
+
+    .news-cards-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .news-card p {
+        font-size: 0.9em; /* Smaller text on small screens */
+    }
+
+}
+
+/* Small Phones (480px) */
+@media (max-width: 480px) {
+
+    nav .logo { font-size: 1em; }
+
+    nav ul li a {
+        font-size: 0.8em;
+        margin: 3px 5px;
+    }
+
+    .banner-figure {
+        height: 180px;
+    }
+
+    .news-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <span class="logo">ABOUT US PAGE</span>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="match.html">Match</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <figure class="banner-figure">
+                <img src="FASL.jpg" alt="Agency team photo or Sierra Leone landscape" class="hero-image">
+            </figure>
+            <h1>About Us</h1>
+        </section>
+        
+        <section class="story-history latest-news">
+            <h2>Our Story & History</h2>
+            
+            <p style="text-align: center; max-width: 800px; margin: 20px auto 40px auto; font-size: 1.1em; color: #555;">
+                Established in Freetown with the sole purpose of elevating Sierra Leonean football talent onto the global stage, our agency is dedicated to the professional development and international placement of our nation's finest athletes. We pride ourselves on ethical representation, rigorous scouting, and a commitment to transforming raw potential into successful, sustainable careers in top international leagues.
+            </p>
+
+            <div class="news-cards-container">
+                <div class="news-card story-item">
+                    <img src="logo.jpg" alt="History milestone 1" class="news-icon">
+                    <p class="news-summary">2025: Agency Founding</p>
+                    <p>The Football Agency Sierra Leone (FASL) was founded in 2025 by a group of passionate sports professionals and community leaders led by Joseph Barber.
+                        The agency was established in response to a critical gap in the Sierra Leonean football ecosystem: the lack of a structured, ethical, and internationally connected body dedicated to the long-term career management and global placement of local talent. Historically, many promising players lacked the professional guidance needed to transition from amateur or local leagues to the competitive demands of European, African, or Asian football clubs.</p>
+                </div>
+                <div class="news-card story-item">
+                    <img src="juma.jpg" alt="History milestone 2" class="news-icon">
+                    <p class="news-summary">2025: First European Transfer</p>
+                    <p>The true potential of the Football Agency Sierra Leone (FASL) was realized with our landmark first European transfer in [Insert Year of Transfer].
+                        This historic deal saw talented Sierra Leonean defender, Joseph Barber, secure a professional contract with Manchester United in the Premier league.</p>
+                </div>
+                <div class="news-card story-item">
+                    <img src="FASL.jpg" alt="History milestone 3" class="news-icon">
+                    <p class="news-summary">2025: Community Program Launch</p>
+                    <p>The Football Agency Sierra Leone (FASL) is thrilled to announce the launch of the Future Stars Community Program, effective immediately. This initiative underscores our commitment not only to elite player management but also to the grassroots development and well-being of youth across Sierra Leone.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="team-details">
+            <div class="vision-mission-container">
+                
+                <div style="flex: 1;">
+                    <h2 style="text-align: left; margin-bottom: 20px; color: white;">Team Photo</h2>
+                    <figure class="banner-figure" style="height: 350px;">
+                        <img src="team.jpg" alt="Agency team photo" class="hero-image">
+                    </figure>
+                </div>
+                
+                <div class="vision-mission-text-box">
+                    <h2 style="text-align: center; margin-bottom: 20px; font-size: 1.5em; color: var(--secondary-color);">Our Vision & Mission</h2>
+                    <div class="vision-mission-inner">
+                        <div class="vision-mission-item">
+                            <h3 style="color: #007bff; font-size: 1.1em; margin-bottom: 5px;">Vision</h3>
+                            <p style="font-size: 0.9em;">To be the leading football agency in West Africa, recognized globally for developing world-class Sierra Leonean players and fostering a standard of excellence both on and off the pitch.</p>
+                        </div>
+                        <div class="vision-mission-item">
+                            <h3 style="color: #007bff; font-size: 1.1em; margin-bottom: 5px;">Mission</h3>
+                            <p style="font-size: 0.9em;">Our mission is to provide comprehensive, ethical management to every client; secure strategic transfers that maximize player potential; and invest back into local youth programs to ensure a continuous pipeline of talent.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr style="border: none; border-top: 1px solid #ddd; margin: 60px 0;">
+
+        <section class="team-achievements">
+            <div class="vision-mission-container">
+                
+                <div style="flex: 1;">
+                    <h2>Meet Our Team</h2>
+                    <div class="team-members-container">
+                        <div style="text-align: center;">
+                            <img src="agent.jpg" alt="Staff member 1" class="news-icon" style="width: 100px; height: 100px;">
+                            <p style="font-size: 0.8em; margin-top: 5px;">Football Agent</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <img src="legal.jpg" alt="Staff member 2" class="news-icon" style="width: 100px; height: 100px;">
+                            <p style="font-size: 0.8em; margin-top: 5px;">Legal Advisor</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <img src="talent.jpg" alt="Staff member 3" class="news-icon" style="width: 100px; height: 100px;">
+                            <p style="font-size: 0.8em; margin-top: 5px;">Talent Scout</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-box">
+                    <h2 style="text-align: center; margin-top: 0; font-size: 1.5em; color: var(--secondary-color);">Our Achievement</h2>
+                    <ul style="list-style-type: disc; padding-left: 20px; font-size: 0.95em;">
+                        <li>International Transfers: We have successfully facilitated 5 key transfers of Sierra Leonean players to top-tier European leagues, including placements in the Belgian Pro League and the Turkish Süper Lig.</li>
+                        <li>National Team Impact: Our players make up a significant portion of the current Leone Stars squad, with 3 of our current clients having recently secured starting roles in AFCON qualifiers.</li>
+                        <li>Community Development: We proudly fund the annual Freetown Youth Football Festival, supporting over 500 aspiring young players and providing crucial scouting opportunities.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer>
+        <p>Copyright &copy;  Football Agency Sierra Leone 2025</p>
+    </footer>
+</body>
+</html>

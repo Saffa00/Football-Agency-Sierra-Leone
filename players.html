@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Players </title>
+    
+    <style>
+/* ========================================================================= */
+/* 0. VARIABLES & COLOR PALETTE */
+/* ========================================================================= */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #2c3e50;
+    --link-color: #e0f0ff;
+    --background-card-color: rgba(255, 255, 255, 0.9);
+    --footer-color: #343a40;
+}
+
+/* ========================================================================= */
+/* 1. BASE STYLES & GLOBAL RESETS */
+/* ========================================================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--secondary-color);
+    background-color: var(--secondary-color);
+    background-image: url('image.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Ensure all images scale */
+img, .hero-image, .player-image {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Headings */
+h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #f7f7f7;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+h2 {
+    font-size: 1.8em;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+main h2, main h3, main p {
+    color: var(--secondary-color); 
+}
+
+/* ========================================================================= */
+/* 2. LAYOUT & CONTAINERS */
+/* ========================================================================= */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.news-cards-container,
+.player-cards-container,
+.fixtures-container,
+.results-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* ========================================================================= */
+/* 3. HEADER & NAV (Glassmorphism) */
+/* ========================================================================= */
+header {
+    background-color: rgba(0, 0, 0, 0);
+    box-shadow: none;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+}
+
+nav .logo {
+    font-size: 1.1em;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    font-size: 1em;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--link-color);
+    margin-left: 30px;
+    padding: 5px 0;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ========================================================================= */
+/* 4. HERO SECTION */
+/* ========================================================================= */
+.hero-banner {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.hero-banner h1 {
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.7);
+}
+
+.banner-figure {
+    margin: 0 auto;
+    max-width: 900px;
+    height: 300px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    box-shadow: 0 0 20px var(--primary-color);
+    transition: 0.5s ease;
+}
+
+.banner-figure:hover {
+    box-shadow: 0 0 35px var(--primary-color);
+    transform: scale(1.02);
+}
+
+/* ========================================================================= */
+/* 6. FEATURED PLAYERS */
+/* ========================================================================= */
+.featured-players {
+    margin-top: 60px;
+}
+
+.player-card {
+    background-color: var(--background-card-color);
+    text-align: center;
+    border-radius: 10px;
+    padding-bottom: 20px;
+    transition: 0.4s ease;
+    overflow: hidden; 
+}
+
+/* Card overrides for the main player section */
+.featured-players .player-cards-container {
+    display: flex; /* Override Grid for specific layout */
+    justify-content: space-around;
+    gap: 30px;
+}
+
+.featured-players .player-card {
+    flex: 1;
+    background-color: var(--background-card-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px 20px 0;
+}
+
+.featured-players .player-card figure {
+    margin-bottom: 10px;
+}
+
+.featured-players .player-card img {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: 300px; /* Specific height for featured players */
+    object-fit: cover;
+}
+
+.player-card:hover {
+    transform: scale(1.05);
+}
+
+.player-image {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover; 
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.player-card p {
+    font-weight: 600;
+    font-size: 1.1em;
+    margin: 5px 0 0 0;
+}
+
+/* SECONDARY PLAYERS SECTION (Player Numbers) */
+.secondary-players {
+    background-color: var(--background-card-color) !important;
+    padding: 40px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.player-numbers-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    text-align: center;
+}
+
+.player-number-item {
+    flex: 1;
+}
+
+.player-number-item > div {
+    height: 200px;
+    background-color: #ddd; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+
+/* ========================================================================= */
+/* 9. FOOTER */
+/* ========================================================================= */
+footer {
+    padding: 20px;
+    background-color: var(--footer-color);
+    color: #adb5bd;
+    text-align: center;
+}
+
+/* ========================================================================= */
+/* 10. MOBILE RESPONSIVENESS */
+/* ========================================================================= */
+
+/* Tablets (992px) */
+@media (max-width: 992px) {
+    /* Stack the featured player cards */
+    .featured-players .player-cards-container,
+    .player-numbers-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .featured-players .player-card,
+    .player-number-item {
+        width: 80%;
+        margin: 0 auto;
+        flex: none;
+    }
+    
+    .featured-players .player-card img {
+        height: 250px;
+    }
+}
+
+/* Phones (768px) */
+@media (max-width: 768px) {
+
+    h1 { font-size: 1.6em; }
+    h2 { font-size: 1.3em; }
+
+    nav {
+        flex-direction: column;
+        padding: 10px;
+        border-radius: 0;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li a {
+        margin: 5px 10px;
+        font-size: 0.9em;
+    }
+
+    .banner-figure {
+        height: 200px;
+    }
+    
+    .featured-players .player-card,
+    .player-number-item {
+        width: 100%;
+    }
+
+    .featured-players .player-card img {
+        height: 200px;
+    }
+    
+    .player-number-item > div {
+        height: 150px;
+        font-size: 1.2em;
+    }
+}
+
+/* Small Phones (480px) */
+@media (max-width: 480px) {
+
+    nav .logo { font-size: 1em; }
+
+    nav ul li a {
+        font-size: 0.8em;
+        margin: 3px 5px;
+    }
+
+    .banner-figure {
+        height: 180px;
+    }
+}
+
+/* Ultra small phones (360px) */
+@media (max-width: 360px) {
+    .banner-figure { height: 150px; }
+    button, input, textarea { font-size: 0.8em !important; }
+}
+    </style>
+    </head>
+<body>
+    <header>
+        <nav>
+            <span class="logo">PLAYERS PAGE</span>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="match.html">Match</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <figure class="banner-figure">
+                <img src="FASL.jpg" alt="A photo of football players in action" class="hero-image">
+            </figure>
+            <h1>Our Players</h1>
+        </section>
+        
+        <section class="featured-players" style="max-width: 1000px; margin: 60px auto; text-align: center;">
+            <div class="player-cards-container">
+                
+                <div class="player-card">
+                    <figure>
+                        <img src="juma.jpg" alt="Photo of Abdulai Bah" class="player-image">
+                    </figure>
+                    <h3 style="font-size: 1.2em;">Abdulai Bah</h3>
+                </div>
+                
+                <div class="player-card">
+                    <figure>
+                        <img src="joseph.jpg" alt="Photo of Joseph Clement" class="player-image">
+                    </figure>
+                    <h3 style="font-size: 1.2em;">Joseph Clement</h3>
+                </div>
+                
+                <div class="player-card">
+                    <figure>
+                        <img src="jerry.jpg" alt="Photo of Jerry" class="player-image">
+                    </figure>
+                    <h3 style="font-size: 1.2em;">Jerry Conteh</h3>
+                </div>
+                
+            </div>
+        </section>
+        
+        <section class="secondary-players" style="max-width: 1000px; margin: 60px auto;">
+            <div class="player-numbers-container">
+                
+                <div class="player-number-item">
+                    <div>
+                        [ABDULAI BAH ]
+                    </div>
+                    <h3 style="font-size: 1.5em; font-weight: bold;">13</h3>
+                </div>
+                
+                <div class="player-number-item">
+                    <div>
+                        [JOSEPH CLEMENT ]
+                    </div>
+                    <h3 style="font-size: 1.5em; font-weight: bold;">10</h3>
+                </div>
+                
+                <div class="player-number-item">
+                    <div>
+                        [JERRY CONTEH ]
+                    </div>
+                    <h3 style="font-size: 1.5em; font-weight: bold;">7</h3>
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Copyright &copy;  Football Agency Sierra Leone 2025</p>
+    </footer>
+</body>
+</html>

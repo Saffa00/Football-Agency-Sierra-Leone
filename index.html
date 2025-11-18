@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Agency Sierra Leone</title>
+
+    
+    <style>
+/* ========================================================================= */
+/* 0. VARIABLES & COLOR PALETTE */
+/* ========================================================================= */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #2c3e50;
+    --link-color: #e0f0ff;
+    --background-card-color: rgba(255, 255, 255, 0.9);
+    --footer-color: #343a40;
+}
+
+/* ========================================================================= */
+/* 1. BASE STYLES & GLOBAL RESETS */
+/* ========================================================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--secondary-color);
+    background-color: var(--secondary-color);
+    background-image: url('image.jpg ');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Ensure all images scale */
+img, .hero-image, .player-image {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Headings */
+h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #f7f7f7;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+h2 {
+    font-size: 1.8em;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+main h2, main h3, main p {
+    color: var(--secondary-color); 
+}
+
+/* ========================================================================= */
+/* 2. LAYOUT & CONTAINERS */
+/* ========================================================================= */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.news-cards-container,
+.player-cards-container,
+.fixtures-container,
+.results-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* ========================================================================= */
+/* 3. HEADER & NAV (Glassmorphism) */
+/* ========================================================================= */
+header {
+    background-color: rgba(0, 0, 0, 0);
+    box-shadow: none;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+}
+
+nav .logo {
+    font-size: 1.1em;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    font-size: 1em;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--link-color);
+    margin-left: 30px;
+    padding: 5px 0;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ========================================================================= */
+/* 4. HERO SECTION */
+/* ========================================================================= */
+.hero-banner {
+    padding: 40px 0;
+    text-align: center;
+    /* Add padding/background to the descriptive paragraph in the hero section */
+    background-color: rgba(255, 255, 255, 0.1); /* Slightly transparent background for text clarity */
+    margin-bottom: 40px;
+    border-radius: 10px;
+}
+
+.hero-banner h1 {
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.7);
+    margin-top: 20px;
+}
+
+.hero-banner p {
+    color: white;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+    font-size: 1.1em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+
+.banner-figure {
+    margin: 0 auto;
+    max-width: 900px;
+    height: 300px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    box-shadow: 0 0 20px var(--primary-color);
+    transition: 0.5s ease;
+}
+
+.banner-figure:hover {
+    box-shadow: 0 0 35px var(--primary-color);
+    transform: scale(1.02);
+}
+
+/* ========================================================================= */
+/* 5. NEWS CARDS */
+/* ========================================================================= */
+.news-card {
+    background-color: var(--background-card-color);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.news-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 30px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.news-summary {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+/* ========================================================================= */
+/* 6. FEATURED PLAYERS */
+/* ========================================================================= */
+.featured-players {
+    margin-top: 60px;
+}
+
+.player-card {
+    background-color: var(--background-card-color);
+    text-align: center;
+    border-radius: 10px;
+    padding-bottom: 20px;
+    transition: 0.4s ease;
+    overflow: hidden; /* Ensure image border-radius works */
+}
+
+.player-card:hover {
+    transform: scale(1.05);
+}
+
+.player-image {
+    width: 100%;
+    height: 250px; /* Fixed height for consistent card size */
+    object-fit: cover; /* Ensures image fills the space without distortion */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.player-card p {
+    font-weight: 600;
+    font-size: 1.1em;
+    margin: 5px 0 0 0;
+}
+
+
+/* ========================================================================= */
+/* 9. FOOTER */
+/* ========================================================================= */
+footer {
+    padding: 20px;
+    background-color: var(--footer-color);
+    color: #adb5bd;
+    text-align: center;
+}
+
+/* ========================================================================= */
+/* 10. MOBILE RESPONSIVENESS */
+/* ========================================================================= */
+
+/* Tablets (992px) */
+@media (max-width: 992px) {
+    .news-cards-container, 
+    .player-cards-container,
+    .fixtures-container,
+    .results-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Phones (768px) */
+@media (max-width: 768px) {
+
+    h1 { font-size: 1.6em; }
+    h2 { font-size: 1.3em; }
+
+    nav {
+        flex-direction: column;
+        padding: 10px;
+        border-radius: 0;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li a {
+        margin: 5px 10px;
+        font-size: 0.9em;
+    }
+
+    .banner-figure {
+        height: 200px;
+    }
+
+    .news-cards-container, 
+    .player-cards-container,
+    .fixtures-container,
+    .results-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .player-image {
+        height: 200px;
+    }
+}
+
+/* Small Phones (480px) */
+@media (max-width: 480px) {
+
+    nav .logo { font-size: 1em; }
+
+    nav ul li a {
+        font-size: 0.8em;
+        margin: 3px 5px;
+    }
+
+    .banner-figure {
+        height: 180px;
+    }
+
+    .news-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+}
+
+/* Ultra small phones (360px) */
+@media (max-width: 360px) {
+    .banner-figure { height: 150px; }
+    button, input, textarea { font-size: 0.8em !important; }
+}
+    </style>
+    </head>
+<body>
+    <header>
+        <nav>
+            <span class="logo">HOME PAGE / LANDING</span>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="match.html">Match</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <figure class="banner-figure">
+                <img src="FASL.jpg" alt="A dynamic football match in Sierra Leone" class="hero-image">
+            </figure>
+            <h1>Welcome to Football agency Sierra Leone</h1>
+            <p>We are the Football Agency Sierra Leone (FASL), the nation’s leading sports management and development firm dedicated to professionalizing football talent. Our core mission is to bridge the gap between Sierra Leonean football potential and the global professional stage. We don't just manage careers; we forge futures by identifying, nurturing, and strategically placing exceptional players from local leagues onto international teams. FASL is the driving force behind the next generation of Sierra Leonean football stars, committed to excellence, integrity, and elevating the quality of football both at home and abroad.</p>
+        </section>
+
+        <section class="latest-news">
+            <h2>Latest News</h2>
+            <div class="news-cards-container">
+                <div class="news-card">
+                    <img src="injury.jpg" alt="Injury news icon" class="news-icon">
+                    <p>Injury Team News</p>
+                    <p class="news-summary">
+                        Midfielder Sorie Kamara is expected to return to full training next week after recovering from a minor hamstring strain. Defender Musa Sillah is still undergoing rehabilitation.
+                    </p>
+                </div>
+                <div class="news-card">
+                    <img src="talent.jpg" alt="Transfer news icon" class="news-icon">
+                    <p>Transfer Team News</p>
+                    <p class="news-summary">
+                        The agency is finalizing negotiations for forward Mohamed Bangura's move to a Belgian Jupiler Pro League club. Further announcements are anticipated by the end of the month.
+                    </p>
+                </div>
+                <div class="news-card">
+                    <img src="train.jpg" alt="Training news icon" class="news-icon">
+                    <p>Training Team News</p>
+                    <p class="news-summary">
+                        Focus this week shifts to high-intensity possession drills and set-piece refinement. Youth academy prospects joined the senior squad for specialized technical sessions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-players">
+            <h2>Featured Players</h2> <div class="player-cards-container">
+                <article class="player-card">
+                    <img src="juma.jpg" alt="Photo of Abdulai Bah" class="player-image">
+                    <p>Abdulai Bah</p>
+                </article>
+                <article class="player-card">
+                    <img src="joseph.jpg" alt="Photo of Joseph Clement" class="player-image">
+                    <p>Joseph Clement</p>
+                </article>
+                <article class="player-card">
+                    <img src="jerry.jpg" alt="Photo of Jerry" class="player-image">
+                    <p>Jerry</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright &copy;  Football Agency Sierra Leone 2025</p>
+    </footer>
+</body>
+</html>
